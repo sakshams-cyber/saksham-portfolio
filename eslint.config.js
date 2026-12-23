@@ -13,6 +13,8 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       '.lighthouseci',
+      // A separate hand-written site, served as is at /birds/
+      'public/birds',
     ],
   },
   js.configs.recommended,

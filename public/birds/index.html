@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saksham Srivastava</title>
+<meta name="claude:search" content="Interactive 3D portfolio about birds and biotech. A hummingbird made of thousands of feathers flies apart and rebuilds as full-screen photographs, a DNA helix, a flu virion, a sound dish, a compass, a starling flock and an egg. The photo show plays by itself. Visitors click, drag and scroll to move between projects and set each one off. Also a personal website, resume or CV page.">
+<meta name="description" content="Saksham Srivastava studies birds and builds biotech. A portfolio made of feathers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 29C7 14 14 5 28 3c0 13-7 20-18 21z' fill='%23b80a4a'/%3E%3Cpath d='M5 29 21 10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="home">
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="word" id="word" aria-hidden="true"></div>
+<div id="shots" hidden></div>
+<canvas id="feathers" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="stage" role="img" aria-label="A hummingbird built from thousands of feathers"></div>
+
+<header>
+  <button class="name" data-go="home">Saksham Srivastava</button>
+  <p class="plumage"><span id="plumage"></span></p>
+  <button id="sound" aria-pressed="false">Turn sound on</button>
+</header>
+
+<main>
+  <section class="panel" id="p-home" aria-labelledby="h-home">
+    <h1 id="h-home"><span class="sr">Saksham Srivastava. </span>I study birds and build biotech.</h1>
+    <p>This hummingbird is made of <span id="count">9,000</span> feathers, and every photo and project here is those same feathers, rearranged.</p>
+    <div class="row"><button class="act" data-go="show">Start the photo show</button></div>
+    <p class="hint">Click the bird to startle it. Drag to fly around it.</p>
+  </section>
+
+  <section class="panel" id="p-show" aria-labelledby="h-show" hidden>
+    <h2 id="h-show">Photos</h2>
+    <p id="shottext"></p>
+    <div class="row"><button class="act" id="nextshot">Next photo</button><button class="act two" id="hold">Pause</button><button class="act two" id="prevshot">Previous</button><button class="link" id="about" hidden></button></div>
+    <div class="tabs" role="group" aria-label="Skip to a part of the show" id="acts"></div>
+    <div id="grid"></div>
+  </section>
+
+  <section class="panel" id="p-smn2" aria-labelledby="h-smn2" hidden>
+    <h2 id="h-smn2">SMN2-RescueDiff</h2>
+    <p>Spinal muscular atrophy leaves you relying on a backup gene, SMN2, that skips one piece: exon 7. I built an AI pipeline that designs small molecules to help put it back.</p>
+    <div class="row"><button class="act" id="splice" aria-pressed="false">Splice exon 7 back in</button></div>
+    <div class="funnel" role="group" aria-label="How many candidates survived each filter">
+      <button data-keep="1" aria-pressed="true"><b>500</b> generated</button>
+      <button data-keep=".3" aria-pressed="false"><b>150</b> held up across RNA shapes</button>
+      <button data-keep=".08" aria-pressed="false"><b>40</b> passed selectivity</button>
+    </div>
+    <details><summary>Field notes</summary><div>
+      <p>An autoregressive Transformer with 6 layers and 8 attention heads writes each molecule. RDKit filters them and AutoDock Vina docks them: 2,500 runs across 5 modeled RNA conformers, checked against a 100-receptor decoy atlas I built.</p>
+      <p>Then I tested it against risdiplam and branaplam, two compounds known to change SMN2 splicing. The scoring function failed to rank them above my own candidates. I traced that to one scoring term that was barely contributing, and reported it.</p>
+      <p>These are computational predictions and have not been tested in a lab. The manuscript is prepared for IEEE Transactions on Computational Biology and Bioinformatics.</p>
+    </div></details>
+  </section>
+
+  <section class="panel" id="p-h5n1" aria-labelledby="h-h5n1" hidden>
+    <h2 id="h-h5n1">H5 Horizon</h2>
+    <p>I audited an AI pipeline that designs proteins against avian flu. Some of its positive controls overlapped the target, so it was partly graded on answers it had already seen.</p>
+    <div class="row"><button class="act" id="audit" aria-pressed="false">Show what it had already seen</button><button class="act two" data-shot="grandfather">See the photos</button></div>
+    <p class="hint" id="auditnote">Click the virus anywhere to hit it.</p>
+    <p class="won">Best Oral Presentation, International Young Research Conference, December 2026</p>
+    <details><summary>Field notes</summary><div>
+      <p>The paper pairs an epidemiological review of H5N1 with a diagnostic audit of a generative protein-design pipeline: an ESM-2 encoder, SE(3)-equivariant diffusion and inverse folding.</p>
+      <p>Besides the overlap, I found scoring that was inconsistent with sequence length, and no validation splits. I presented it as a negative result worth learning from, not as a treatment.</p>
+      <p>Co-authored with Prof. Avishek Das and submitted to the IYRC Journal.</p>
+    </div></details>
+  </section>
+
+  <section class="panel" id="p-hark" aria-labelledby="h-hark" hidden>
+    <h2 id="h-hark">Hark</h2>
+    <p>Three newborn doves started this one. Hark is an app that listens for possible bird distress calls, tells them apart from ordinary song, and explains how to help.</p>
+    <div class="row"><button class="act" data-play="song">Play a dove’s song</button><button class="act two" data-play="cry">Play a distress call</button></div>
+    <p class="hint" id="harknote">The feathers rise with the sound. Distance from the center is time, angle is pitch.</p>
+    <details><summary>Field notes</summary><div>
+      <p>About 950 lines, installable from the browser. All the audio is analyzed on the device and never uploaded, which was a privacy decision from the start.</p>
+      <p>The Python and browser audio pipelines disagreed at first, and I reconciled them with signal processing. The classifier is a prototype and has not been validated on labeled recordings.</p>
+      <p>Entered in the Congressional App Challenge, CA-17, October 2026. Result pending. The sounds here are synthesized for this page.</p>
+    </div></details>
+  </section>
+
+  <section class="panel" id="p-north" aria-labelledby="h-north" hidden>
+    <h2 id="h-north">How a robin finds north</h2>
+    <p>Some birds may see Earth’s magnetic field, through a light-sensitive protein in the eye called cryptochrome. I wrote, animated and narrated a two-minute film about it for the Breakthrough Junior Challenge.</p>
+    <div class="row"><button class="act" id="flip">Flip the poles</button><button class="act two" data-shot="gull">See the photos</button></div>
+    <p class="hint" id="flipnote">Your cursor is a magnet. Every feather is a compass needle.</p>
+    <details><summary>Field notes</summary><div>
+      <p>The film covers radical pairs: two electrons whose spins respond to a magnetic field, which changes the chemistry a bird might be able to sense. I built it in Manim.</p>
+      <p>In a related study, summer 2026, I looked at communication towers and migrating birds. I separated the collision and lighting hazards from radio interference with the magnetic sense, where the evidence is weaker.</p>
+    </div></details>
+  </section>
+
+  <section class="panel list" id="p-list" aria-labelledby="h-list" hidden>
+    <h2 id="h-list">Life list</h2>
+    <p>Birders keep a list of every species they’ve seen. This is mine, minus the birds. Pick one and the flock spells it.</p>
+    <div class="tabs" role="group" aria-label="Filter the list" id="tabs"></div>
+    <ul id="items"></ul>
+  </section>
+
+  <section class="panel" id="p-hello" aria-labelledby="h-hello" hidden>
+    <h2 id="h-hello">Let’s hatch something</h2>
+    <p>I’m looking for wet-lab time, people who can test my SMN2 predictions at the bench, and anyone who wants to talk about birds.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/sakshamsrivastava7" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/sakshams-cyber" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://medium.com/@saksham.shubh2010" target="_blank" rel="noopener">Essays on Medium</a></li>
+    </ul>
+    <div class="row"><button class="act" id="hatch">Hatch the egg</button></div>
+  </section>
+</main>
+
+<nav aria-label="Projects" id="nav"></nav>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><style>.panel[hidden]{display:block!important}.panel{position:static!important}</style></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

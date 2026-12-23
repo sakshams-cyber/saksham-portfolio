@@ -10,6 +10,13 @@ ScrollTrigger · Lenis · CSS Modules with design tokens. The page is pre-render
 build time, so it reads fully without JavaScript, and it falls back to a static backdrop when WebGL
 is unavailable or reduced motion is on.
 
+## Birds and Biotech (`public/birds`)
+
+A second, separate portfolio: a hummingbird made of 9,000 feathers that re-forms into a full-screen
+photo show and each project. Plain JavaScript and WebGL2, no build step or libraries. It is copied as
+is and served at https://sakshams-cyber.github.io/saksham-portfolio/birds/. Photo order, titles and
+captions are in `public/birds/js/photos.js`.
+
 ## Run it
 
 ```bash
